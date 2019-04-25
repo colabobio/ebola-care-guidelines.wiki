@@ -8,4 +8,10 @@ The pages in this wiki go over how to add/remove prognostic models and care guid
 
 [Customizing care recommendations](customizing-care-recommendations)
 
+# CommCare integration
+
+Entering the patient data through a CommCare app could be more convenient than using the default entry-form in the Ebola Care Guidelines app, because CommCare allows to store data temporarily in the phone, and permanently in a secure cloud server. However, a custom CommCare app needs to be created in the CommCareHQ user space first. The following page details both how Ebola Care Guidelines is able to read data from the CommCare app, and how to create the CommCare data-entry app.
+
+[Reading data from CommCare app](reading-data-from-commCare-app) 
+
 
