@@ -66,6 +66,8 @@ f(X) = C0 X + C1 [ max(X - k1, 0)^3 - max(X - k2, 0)^3 (k3 - k1)/(k3 - k2) + max
 
 where X = PatientAge, C0 = -0.058898113498322, C1 = 0.103257708293406, k1 = 5, k2 = 30, k=58.
 
+The last line is the example is an interaction term of the form C cycletime x reftime, with C = -0.0420557816646681. All the logic that loads these models and evaluates them on the data is in the [LogRegModel class](https://github.com/broadinstitute/ebola-care-guidelines/blob/master/app/src/main/java/org/broadinstitute/ebola_care_guidelines/LogRegModel.java).
+
 The [ranges.txt](https://github.com/broadinstitute/ebola-care-guidelines/blob/master/app/src/main/assets/models/parsimonious/ranges.txt) file contains the minimum and maximum value of each term calculated over the training set. These ranges are used by the app to generate the severity visualizations, where the user can see the total range of contributions of each term to the total score.
 
 Adding a new model to the app simply involves inserting the name into the list file, and then copying the model.csv and ranges.txt files into the corresponding model subfolder. The models included here were generated with the following [Jupyter notebook](https://github.com/broadinstitute/ebola-imc-code/blob/master/models/1%20-%20Model%20Generation.ipynb).
