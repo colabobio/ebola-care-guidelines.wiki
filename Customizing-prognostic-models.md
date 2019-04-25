@@ -48,7 +48,23 @@ If the app includes translations of the UI in other languages, this user-friendl
 
 ## Model specification and ranges
 
-Each model name should match a subfolder inside the models folder. Each model subfolder, in turn, should contain two files, model.csv and ranges.txt. The csv file holds the model specification: predictor variables,  coefficients and types of each term, and additional parameters such as the knots in the RCS (restricted cubic splines) terms. For example, follow [this link](https://github.com/broadinstitute/ebola-care-guidelines/blob/master/app/src/main/assets/models/parsimonious/model.csv) to open the specification file of the parsimonious model included with the app.
+Each model name should match a subfolder inside the models folder. Each model subfolder, in turn, should contain two files, model.csv and ranges.txt. The csv file holds the model specification: predictor variables,  coefficients and types of each term, and additional parameters such as the knots in the [restricted cubic splines](https://pdfs.semanticscholar.org/46d2/ffb174fe4b3e3091f3c24780f843877dfb7f.pdf) (RCS) terms. For example, follow [this link](https://github.com/broadinstitute/ebola-care-guidelines/blob/master/app/src/main/assets/models/parsimonious/model.csv) to open the specification file of the parsimonious model included with the app. The guidelines app currently supports logistic regression models regular linear terms and interaction and RCS as non-linear terms. In the specifications file they are defined as follows:
+
+```
+"Intercept",8.14656177705626,"linear","none"
+"cycletime",-0.691965112582966,"linear","none"
+"PatientAge",-0.0588981134983225,"RCS0","none"
+"PatientAge'",0.103257708293406,"RCS1","5 30 58"
+ "cycletime * reftime",-0.0420557816646681,"product","none"
+```
+
+In this sample, the first line contains intercept of the logit model (the constant term), followed by a regular linear term for the cycltime variable that provides the coefficient c=-0.691965112582966 (so the term is c * cycletime). The next two lines contain the two parts of an RCS term, a linear term and the actual spline function with the corresponding knots. In this case, these two lines become evaluated as:
+
+```
+f(X) = C0 X + C1 [ max(X - k1, 0)^3 - max(X - k2, 0)^3 (k3 - k1)/(k3 - k2) + max(X - k3) (k2 - k1)/(k2 - k1) ] / (k3 - k1)^2
+```
+
+where X = PatientAge, C0 = -0.058898113498322, C1 = 0.103257708293406, k1 = 5, k2 = 30, k=58.
 
 The [ranges.txt](https://github.com/broadinstitute/ebola-care-guidelines/blob/master/app/src/main/assets/models/parsimonious/ranges.txt) file contains the minimum and maximum value of each term calculated over the training set. These ranges are used by the app to generate the severity visualizations, where the user can see the total range of contributions of each term to the total score.
 
