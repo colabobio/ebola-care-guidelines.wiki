@@ -9,9 +9,9 @@ The CommCare app to be used by the guidelines app as the form entry engine has t
 
 A new ComCare app compatible with the guidelines app can be created using in the CommCareHQ project space using the XForms provided [in this repo](https://github.com/broadinstitute/ebola-care-guidelines/tree/master/commcare). The app has to be created as a "Case List" so it can track both the patient registration with all the triage information needed by the guidelines app, as well as the follow up with the clinical outcome of the patient. The two XForms are then [registration](https://github.com/broadinstitute/ebola-care-guidelines/blob/master/commcare/Register%20patient.xml) and [follow-up](https://github.com/broadinstitute/ebola-care-guidelines/blob/master/commcare/Follow-up%20patient.xml). These forms can be updated into a new app to automatically import all the registration and follow-up questionnaires:
 
-<img src="https://github.com/broadinstitute/ebola-care-guidelines/blob/master/images/commcare-registration-import.png" width="600"/>
+<img src="https://github.com/broadinstitute/ebola-care-guidelines/blob/master/images/commcare-registration-import.png" width="900"/>
 
-<img src="https://github.com/broadinstitute/ebola-care-guidelines/blob/master/images/commcare-follow-up-import.png" width="600"/>
+<img src="https://github.com/broadinstitute/ebola-care-guidelines/blob/master/images/commcare-follow-up-import.png" width="900"/>
 
 
 
