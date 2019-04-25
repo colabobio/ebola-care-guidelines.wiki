@@ -1,8 +1,5 @@
 The integration between the Ebola Care Guidelines app and CommCare is enabled by the [CommCare Support Library](https://github.com/dimagi/commcare-support-library). This library allows other Android apps to use CommCare as a form entry engine or as a data backend.
 
-
-
-
 ## Building the CommCare data-entry app
 
 The CommCare app to be used by the guidelines app as the form entry engine has to collect the variables needed by the prognostic models. The list of those variables is stored in the [variables.txt](https://github.com/broadinstitute/ebola-care-guidelines/blob/master/app/src/main/assets/models/variables.txt) file in the app's source. 
@@ -20,5 +17,13 @@ However, the questions in the registration form such as age in years, sex, pregn
 There is no need to do this for the choice values for the signs/symptoms, such as fever, headache, as for those the associated variable names can be directly set in the "Choice Value" field:
 
 <img src="https://github.com/broadinstitute/ebola-care-guidelines/blob/master/images/commcare-choice-value.png" width="900"/>
+
+# Reading data from CommCare
+
+The logic of the CommCare integration works as follows: first, [ask the user](https://github.com/broadinstitute/ebola-care-guidelines/blob/master/app/src/main/java/org/broadinstitute/ebola_care_guidelines/CommCareEntryDialog.java#L21) to create new case or lookup existing case. If the user choses to create a new case, the guidelines app will [open the CommCare app](https://github.com/broadinstitute/ebola-care-guidelines/blob/master/app/src/main/java/org/broadinstitute/ebola_care_guidelines/CommCareEntryDialog.java#L32) to go through the data entry forms. On the other hand, if the users wants to load an existing case into the app, he or she will first have [to browse](https://github.com/broadinstitute/ebola-care-guidelines/blob/master/app/src/main/java/org/broadinstitute/ebola_care_guidelines/CaseSelectorActivity.java#L31) the existing cases and then [load the actual data](https://github.com/broadinstitute/ebola-care-guidelines/blob/master/app/src/main/java/org/broadinstitute/ebola_care_guidelines/CaseSelectorActivity.java#L51) from the selected case.
+
+
+
+
 
 
