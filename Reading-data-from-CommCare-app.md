@@ -1,1 +1,18 @@
 The integration between the Ebola Care Guidelines app and CommCare is enabled by the [CommCare Support Library](https://github.com/dimagi/commcare-support-library). This library allows other Android apps to use CommCare as a form entry engine or as a data backend.
+
+
+
+
+## Building the CommCare data-entry app
+
+The CommCare app to be used by the guidelines app as the form entry engine has to collect the variables needed by the prognostic models. The list of those variables is stored in the [variables.txt](https://github.com/broadinstitute/ebola-care-guidelines/blob/master/app/src/main/assets/models/variables.txt) file in the app's source. 
+
+A new ComCare app compatible with the guidelines app can be created using in the CommCareHQ project space using the XForms provided [in this repo](https://github.com/broadinstitute/ebola-care-guidelines/tree/master/commcare). The app has to be created as a "Case List" so it can track both the patient registration with all the triage information needed by the guidelines app, as well as the follow up with the clinical outcome of the patient. The two XForms are then [registration](https://github.com/broadinstitute/ebola-care-guidelines/blob/master/commcare/Register%20patient.xml) and [follow-up](https://github.com/broadinstitute/ebola-care-guidelines/blob/master/commcare/Follow-up%20patient.xml). These forms can be updated into a new app to automatically import all the registration and follow-up questionnaires:
+
+<img src="https://github.com/broadinstitute/ebola-care-guidelines/blob/master/images/commcare-registration-import.png" width="600"/>
+
+<img src="https://github.com/broadinstitute/ebola-care-guidelines/blob/master/images/commcare-follow-up-import.png" width="600"/>
+
+
+
+
