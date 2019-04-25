@@ -29,7 +29,22 @@ Variables have a name, which is the first word in each line. Variables can be gr
 
 The variable type comes next (INT, FLOAT, BINARY, and EQUATION). The interpretation of INT and FLOAT is straightforward and simply indicates numerical variables that can accept integer or decimal point values. The BINARY type is reserved for categorical variables that can only take two values, 0 or 1. Some binary variables, like PatientSex, also include a "dictionary" that maps the 0,1 values to the labels that should be shown un the app's UI. Again, in this case, the value 0 is mapped to female and 1 to male.
 
-Finally, EQUATION variables are variables whole is calculated using the equation provided at the end of the line. This allows to do things like normalizing the value of a variable, like it is the case of cycletime. The equation ```(cycletime-CycletimeMean)/CycletimeSTD``` means that the value of the CycletimeMean will be subtracted from the user-entered value of cycletime, and the resulting difference will be divided by CycletimeSTD. Those "auxiliary" variables, in turn, have default values, here 25 and 5, so they don't need to be entered every time by the user
+Finally, EQUATION variables are variables whole is calculated using the equation provided at the end of the line. This allows to do things like normalizing the value of a variable, like it is the case of cycletime. The equation ```(cycletime-CycletimeMean)/CycletimeSTD``` means that the value of the CycletimeMean will be subtracted from the user-entered value of cycletime, and the resulting difference will be divided by CycletimeSTD. Those "auxiliary" variables, in turn, have default values, here 25 and 5, so they don't need to be entered every time by the user.
+
+Finally, the variable names in this file may not be clear to the users of the app. Therefore, it is possible to map them to nicely formatted names, even in different language, by entering each corresponding variable and its screen label in the [strings.xml](https://github.com/broadinstitute/ebola-care-guidelines/blob/master/app/src/main/res/values/strings.xml#L343) file in the app's resources folder:
+
+```
+<string name="PatientAge">"Age"</string>
+<string name="PatientSex">"Sex"</string>
+<string name="Fever">"Fever"</string>
+<string name="Bleeding">"Bleeding"</string>
+<string name="FeverTemperature">"Temp"</string>
+<string name="cycletime">"Cycle Threshold"</string>
+<string name="CycletimeMean">"CT mean"</string>
+<string name="CycletimeSTD">"CT standard deviation"</string>
+```
+
+If the app includes translations of the UI in other languages, this user-friendly names should be provided in those languages as well.
 
 ## Model specification and ranges
 
