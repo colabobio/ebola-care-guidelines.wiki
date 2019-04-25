@@ -13,6 +13,12 @@ A new ComCare app compatible with the guidelines app can be created using in the
 
 <img src="https://github.com/broadinstitute/ebola-care-guidelines/blob/master/images/commcare-follow-up-import.png" width="900"/>
 
+However, the questions in the registration form such as age in years, sex, pregnancy status, etc. need to be linked to case properties, whose names should match the variables they represent in the models. This is done by managing the case:
 
+<img src="https://github.com/broadinstitute/ebola-care-guidelines/blob/master/images/commcare-case-management.png" width="900"/>
+
+There is no need to do this for the choice values for the signs/symptoms, such as fever, headache, as for those the associated variable names can be directly set in the "Choice Value" field:
+
+<img src="https://github.com/broadinstitute/ebola-care-guidelines/blob/master/images/commcare-choice-value.png" width="900"/>
 
 
