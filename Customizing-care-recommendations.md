@@ -24,4 +24,4 @@ Finally, the specific guides are listed in json format in the guides property. E
 "dehydration_classification":{"en":{"file":"WHO_VHF_POCKET_16.02_en.pdf","page":84},"fr":{"file":"WHO_VHF_POCKET_16.02_fr.pdf","page":97}}
 ```
 
-means that the dehydration_classification guide (this is a name string that's resolved in the appropriate language) should link to page 84 in the WHO_VHF_POCKET_16.02_en.pdf file, in the case of English, and to pag e97 in the WHO_VHF_POCKET_16.02_fr.pdf file in the case of French. All of these documents (in pdf format) should be copied alongside the same folder.
+means that the dehydration_classification guide (this is a name string that's resolved in the appropriate language) should link to page 84 in the WHO_VHF_POCKET_16.02_en.pdf file, in the case of English, and to pag e97 in the WHO_VHF_POCKET_16.02_fr.pdf file in the case of French. All of these documents (in pdf format) should be copied inside the same folder.
