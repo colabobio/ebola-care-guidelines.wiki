@@ -6,3 +6,6 @@ The pages in this wiki go over how to add/remove prognostic models and care guid
 
 [Customizing prognostic models](customizing-prognostic-models)
 
+[Customizing care recommendations](customizing-care-recommendations)
+
+
