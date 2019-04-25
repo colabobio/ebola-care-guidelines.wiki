@@ -1,0 +1,1 @@
+The integration between the Ebola Care Guidelines app and CommCare is enabled by the [CommCare Support Library](https://github.com/dimagi/commcare-support-library). This library allows other Android apps to use CommCare as a form entry engine or as a data backend.
