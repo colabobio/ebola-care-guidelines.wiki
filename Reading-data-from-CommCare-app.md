@@ -18,7 +18,7 @@ There is no need to do this for the choice values for the signs/symptoms, such a
 
 <img src="https://github.com/broadinstitute/ebola-care-guidelines/blob/master/images/commcare-choice-value.png" width="900"/>
 
-# Reading data from CommCare
+# Accessing CommCare data from the guidelines app
 
 The logic of the CommCare integration works as follows: first, [ask the user](https://github.com/broadinstitute/ebola-care-guidelines/blob/master/app/src/main/java/org/broadinstitute/ebola_care_guidelines/CommCareEntryDialog.java#L21) to create new case or lookup existing case. If the user choses to create a new case, the guidelines app will [open the CommCare app](https://github.com/broadinstitute/ebola-care-guidelines/blob/master/app/src/main/java/org/broadinstitute/ebola_care_guidelines/CommCareEntryDialog.java#L32) to go through the data entry forms. On the other hand, if the users wants to load an existing case into the app, he or she will first have [to browse](https://github.com/broadinstitute/ebola-care-guidelines/blob/master/app/src/main/java/org/broadinstitute/ebola_care_guidelines/CaseSelectorActivity.java#L31) the existing cases and then [load the actual data](https://github.com/broadinstitute/ebola-care-guidelines/blob/master/app/src/main/java/org/broadinstitute/ebola_care_guidelines/CaseSelectorActivity.java#L51) from the selected case.
 
