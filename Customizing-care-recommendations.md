@@ -17,3 +17,11 @@ In this format, each contains a property/value pair. For example, label=recommen
 ```
 
 The value in the icon property value should point to a [valid drawable resource](https://github.com/broadinstitute/ebola-care-guidelines/tree/master/app/src/main/res/drawable-xhdpi) provided at different screen densities.
+
+Finally, the specific guides are listed in json format in the guides property. Each guide comprises a name, and an entry in a specific document. For instance:
+
+```
+"dehydration_classification":{"en":{"file":"WHO_VHF_POCKET_16.02_en.pdf","page":84},"fr":{"file":"WHO_VHF_POCKET_16.02_fr.pdf","page":97}}
+```
+
+means that the dehydration_classification guide (this is a name string that's resolved in the appropriate language) should link to page 84 in the WHO_VHF_POCKET_16.02_en.pdf file, in the case of English, and to pag e97 in the WHO_VHF_POCKET_16.02_fr.pdf file in the case of French. All of these documents (in pdf format) should be copied alongside the same folder.
